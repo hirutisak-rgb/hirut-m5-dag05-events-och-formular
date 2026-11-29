@@ -15,12 +15,27 @@ export function kopplaFilter(grupp: HTMLElement, vidVal: (filter: Filter) => voi
       return;
   }
   const knapp = handelse.target.closest<HTMLButtonElement>('button[data-filter]');
+    
 
   if(!knapp) {
     return;		//Klickade på något annant"
   }
-  console.log(knapp.dataset.filter);
+   const allaKnappar = grupp.querySelectorAll('button[data-filter]');
+
+   for(const enKnapp of allaKnappar){
+    if(enKnapp === knapp) {
+      enKnapp.setAttribute("aria-pressed", "true");
+    }
+    else{
+      enKnapp.setAttribute("aria-pressed", "false");
+    }
+  };
+
+    vidVal(knapp.dataset.filter as Filter)
+
   });
+
+
 }
 
 // 2. container innehåller kort med knappar: <button class="lagg-i-order" data-id="3">
@@ -28,4 +43,6 @@ export function kopplaFilter(grupp: HTMLElement, vidVal: (filter: Filter) => voi
 //    Klick på något annat ska inte göra något.
 export function kopplaLaggTill(container: HTMLElement, vidLaggTill: (id: number) => void): void {
   // TODO
+ 
+
 }
