@@ -16,7 +16,6 @@ export function kopplaFilter(grupp: HTMLElement, vidVal: (filter: Filter) => voi
   }
   const knapp = handelse.target.closest<HTMLButtonElement>('button[data-filter]');
     
-
   if(!knapp) {
     return;		//Klickade på något annant"
   }
@@ -34,8 +33,6 @@ export function kopplaFilter(grupp: HTMLElement, vidVal: (filter: Filter) => voi
     vidVal(knapp.dataset.filter as Filter)
 
   });
-
-
 }
 
 // 2. container innehåller kort med knappar: <button class="lagg-i-order" data-id="3">
@@ -43,6 +40,19 @@ export function kopplaFilter(grupp: HTMLElement, vidVal: (filter: Filter) => voi
 //    Klick på något annat ska inte göra något.
 export function kopplaLaggTill(container: HTMLElement, vidLaggTill: (id: number) => void): void {
   // TODO
- 
+   container.addEventListener("click", (handelse) => {
+    if (!(handelse.target instanceof HTMLElement)) {
+      return;
+  }
+  const knapp = handelse.target.closest<HTMLButtonElement>("button.lagg-i-order");
+  
+  if(!knapp) {
+    return;		//Klickade på något annant"
+  }
 
+  const id = Number(knapp.dataset.id);
+
+  vidLaggTill(id);
+  
+  });
 }
